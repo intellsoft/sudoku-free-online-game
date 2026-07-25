@@ -3,1583 +3,791 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سودوکو | علی عباسپور - اینتل‌سافت</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- ═══════════ SEO ═══════════ -->
+    <title>بازی سودوکو آنلاین رایگان | حل جدول اعداد با سه سطح دشواری — اینتل‌سافت</title>
+    <meta name="description" content="بازی سودوکو آنلاین و رایگان با رابط فارسی، سه سطح دشواری، زمان‌سنج، حالت یادداشت، تم تاریک و روشن و ذخیره خودکار. بدون نصب، مستقیم در مرورگر. طراحی علی عباسپور | اینتل‌سافت.">
+    <meta name="keywords" content="سودوکو, بازی سودوکو, سودوکو آنلاین, حل سودوکو, جدول اعداد, بازی فکری, بازی رایگان, sudoku, intellsoft, اینتل‌سافت, علی عباسپور">
+    <meta name="author" content="علی عباسپور - اینتل‌سافت">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://intellsoft.ir/sudoku/">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef2f1">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1517">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="اینتل‌سافت">
+    <meta property="og:title" content="بازی سودوکو آنلاین رایگان — اینتل‌سافت">
+    <meta property="og:description" content="سودوکو فارسی با سه سطح دشواری، زمان‌سنج، ذخیره خودکار و تم تاریک. بدون نصب، مستقیم در مرورگر.">
+    <meta property="og:url" content="https://intellsoft.ir/sudoku/">
+    <meta property="og:locale" content="fa_IR">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="بازی سودوکو آنلاین — اینتل‌سافت">
+    <meta name="twitter:description" content="سودوکو فارسی، سه سطح دشواری، بدون نصب و کاملاً رایگان.">
+
+    <!-- ═══════════ ساختاریافته (JSON-LD) ═══════════ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "بازی سودوکو آنلاین اینتل‌سافت",
+      "alternateName": "IntellSoft Sudoku",
+      "description": "بازی سودوکو آنلاین رایگان با رابط فارسی، سه سطح دشواری، زمان‌سنج و ذخیره خودکار.",
+      "url": "https://intellsoft.ir/sudoku/",
+      "inLanguage": "fa",
+      "gamePlatform": "Web Browser",
+      "genre": ["پازل", "منطقی", "فکری"],
+      "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 1 },
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "name": "علی عباسپور",
+        "jobTitle": "توسعه‌دهنده وب",
+        "worksFor": { "@type": "Organization", "name": "اینتل‌سافت", "url": "https://intellsoft.ir" }
+      },
+      "publisher": { "@type": "Organization", "name": "اینتل‌سافت", "url": "https://intellsoft.ir" }
+    }
+    </script>
+
     <style>
-        :root {
-            --bg-primary: #f8fafc;
-            --bg-secondary: #ffffff;
-            --bg-tertiary: #f1f5f9;
-            --text-primary: #1e293b;
-            --text-secondary: #64748b;
-            --accent: #6366f1;
-            --accent-light: #a5b4fc;
-            --accent-dark: #4338ca;
-            --border: #e2e8f0;
-            --success: #10b981;
-            --error: #ef4444;
-            --warning: #f59e0b;
-            --cell-bg: #ffffff;
-            --cell-selected: #eef2ff;
-            --cell-highlight: #f0f9ff;
-            --cell-error: #fef2f2;
-            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
-            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
-            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
-            --radius: 16px;
-            --radius-sm: 10px;
-            --radius-xs: 6px;
-            --glass: rgba(255,255,255,0.8);
-            --glass-border: rgba(255,255,255,0.3);
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        [data-theme="dark"] {
-            --bg-primary: #0f172a;
-            --bg-secondary: #1e293b;
-            --bg-tertiary: #334155;
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --accent: #818cf8;
-            --accent-light: #6366f1;
-            --accent-dark: #a5b4fc;
-            --border: #334155;
-            --cell-bg: #1e293b;
-            --cell-selected: #312e81;
-            --cell-highlight: #1e3a5f;
-            --cell-error: #451a1a;
-            --shadow: 0 4px 6px -1px rgba(0,0,0,0.4);
-            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.4);
-            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.5);
-            --glass: rgba(30,41,59,0.8);
-            --glass-border: rgba(51,65,85,0.5);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            min-height: 100vh;
-            transition: var(--transition);
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: -50%;
-            right: -50%;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
-            opacity: 0.03;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Header */
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 24px;
-            background: var(--glass);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius);
-            margin-bottom: 24px;
-            box-shadow: var(--shadow);
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .header-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .header-title h1 {
-            font-size: 1.5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .header-title .logo {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-            border-radius: var(--radius-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: 900;
-            font-size: 1.2rem;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 10px 18px;
-            border: none;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            font-size: 0.875rem;
-            font-weight: 600;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-family: inherit;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-            color: white;
-            box-shadow: 0 4px 12px rgba(99,102,241,0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(99,102,241,0.4);
-        }
-
-        .btn-secondary {
-            background: var(--bg-tertiary);
-            color: var(--text-primary);
-            border: 1px solid var(--border);
-        }
-
-        .btn-secondary:hover {
-            background: var(--border);
-            transform: translateY(-1px);
-        }
-
-        .btn-icon {
-            width: 40px;
-            height: 40px;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: var(--radius-sm);
-            font-size: 1.2rem;
-        }
-
-        .btn-success {
-            background: linear-gradient(135deg, var(--success), #059669);
-            color: white;
-        }
-
-        .btn-danger {
-            background: linear-gradient(135deg, var(--error), #dc2626);
-            color: white;
-        }
-
-        /* Main Layout */
-        .main-layout {
-            display: grid;
-            grid-template-columns: 1fr 320px;
-            gap: 24px;
-            align-items: start;
-        }
-
-        /* Game Board */
-        .game-section {
-            background: var(--glass);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius);
-            padding: 24px;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .game-info {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .timer {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--accent);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .timer-icon {
-            font-size: 1.4rem;
-        }
-
-        .difficulty-badge {
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .diff-easy { background: #dcfce7; color: #166534; }
-        .diff-medium { background: #fef3c7; color: #92400e; }
-        .diff-hard { background: #fee2e2; color: #991b1b; }
-
-        [data-theme="dark"] .diff-easy { background: #064e3b; color: #6ee7b7; }
-        [data-theme="dark"] .diff-medium { background: #78350f; color: #fcd34d; }
-        [data-theme="dark"] .diff-hard { background: #7f1d1d; color: #fca5a5; }
-
-        .board-container {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-
-        .board {
-            display: grid;
-            grid-template-columns: repeat(9, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border: 3px solid var(--accent);
-            border-radius: var(--radius-sm);
-            overflow: hidden;
-            width: 100%;
-            max-width: 450px;
-            aspect-ratio: 1;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .cell {
-            aspect-ratio: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: clamp(1rem, 3vw, 1.5rem);
-            font-weight: 700;
-            background: var(--cell-bg);
-            cursor: pointer;
-            transition: var(--transition);
-            position: relative;
-            user-select: none;
-        }
-
-        .cell:hover {
-            background: var(--cell-highlight);
-        }
-
-        .cell.selected {
-            background: var(--cell-selected);
-            box-shadow: inset 0 0 0 2px var(--accent);
-        }
-
-        .cell.highlighted {
-            background: var(--cell-highlight);
-        }
-
-        .cell.given {
-            color: var(--text-primary);
-            font-weight: 800;
-        }
-
-        .cell.user-input {
-            color: var(--accent);
-        }
-
-        .cell.error {
-            background: var(--cell-error);
-            color: var(--error);
-            animation: shake 0.3s ease;
-        }
-
-        .cell.correct-anim {
-            animation: correctPulse 0.5s ease;
-        }
-
-        /* 3x3 box borders */
-        .cell:nth-child(3n) { border-left: 2px solid var(--accent); }
-        .cell:nth-child(9n) { border-left: none; }
-        .cell:nth-child(n+19):nth-child(-n+27),
-        .cell:nth-child(n+46):nth-child(-n+54) { border-top: 2px solid var(--accent); }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-3px); }
-            75% { transform: translateX(3px); }
-        }
-
-        @keyframes correctPulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); background: #dcfce7; }
-            100% { transform: scale(1); }
-        }
-
-        /* Number Pad */
-        .number-pad {
-            display: grid;
-            grid-template-columns: repeat(9, 1fr);
-            gap: 6px;
-            max-width: 450px;
-            margin: 0 auto 16px;
-        }
-
-        .num-btn {
-            aspect-ratio: 1;
-            border: 2px solid var(--border);
-            border-radius: var(--radius-xs);
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            font-size: clamp(1rem, 2.5vw, 1.3rem);
-            font-weight: 700;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .num-btn:hover {
-            border-color: var(--accent);
-            background: var(--cell-selected);
-            transform: scale(1.05);
-        }
-
-        .num-btn:active {
-            transform: scale(0.95);
-        }
-
-        .num-btn.completed {
-            opacity: 0.3;
-            pointer-events: none;
-        }
-
-        .game-actions {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        /* Sidebar */
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .panel {
-            background: var(--glass);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius);
-            padding: 20px;
-            box-shadow: var(--shadow);
-        }
-
-        .panel-title {
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-primary);
-        }
-
-        .panel-title span {
-            font-size: 1.2rem;
-        }
-
-        /* Stats */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .stat-item {
-            background: var(--bg-tertiary);
-            border-radius: var(--radius-xs);
-            padding: 12px;
-            text-align: center;
-        }
-
-        .stat-value {
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: var(--accent);
-        }
-
-        .stat-label {
-            font-size: 0.7rem;
-            color: var(--text-secondary);
-            margin-top: 4px;
-        }
-
-        /* Difficulty Selector */
-        .diff-selector {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .diff-option {
-            padding: 12px 16px;
-            border: 2px solid var(--border);
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .diff-option:hover {
-            border-color: var(--accent);
-            background: var(--cell-selected);
-        }
-
-        .diff-option.active {
-            border-color: var(--accent);
-            background: var(--cell-selected);
-            box-shadow: 0 0 0 1px var(--accent);
-        }
-
-        .diff-dots {
-            display: flex;
-            gap: 3px;
-        }
-
-        .diff-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--border);
-        }
-
-        .diff-dot.filled { background: var(--accent); }
-
-        /* Saved Games */
-        .saved-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            max-height: 200px;
-            overflow-y: auto;
-        }
-
-        .saved-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 12px;
-            background: var(--bg-tertiary);
-            border-radius: var(--radius-xs);
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .saved-item:hover {
-            background: var(--cell-selected);
-        }
-
-        .saved-item-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .saved-item-time {
-            color: var(--text-secondary);
-            font-size: 0.7rem;
-        }
-
-        .saved-item-delete {
-            color: var(--error);
-            cursor: pointer;
-            padding: 4px;
-            border-radius: 4px;
-            transition: var(--transition);
-        }
-
-        .saved-item-delete:hover {
-            background: var(--cell-error);
-        }
-
-        /* Help Modal */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(4px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal {
-            background: var(--bg-secondary);
-            border-radius: var(--radius);
-            padding: 32px;
-            max-width: 560px;
-            width: 100%;
-            max-height: 80vh;
-            overflow-y: auto;
-            box-shadow: var(--shadow-xl);
-            animation: modalIn 0.3s ease;
-        }
-
-        @keyframes modalIn {
-            from { opacity: 0; transform: scale(0.9) translateY(20px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        .modal h2 {
-            font-size: 1.4rem;
-            margin-bottom: 20px;
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .modal h3 {
-            font-size: 1rem;
-            margin: 16px 0 8px;
-            color: var(--text-primary);
-        }
-
-        .modal p, .modal li {
-            font-size: 0.9rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-        }
-
-        .modal ul {
-            padding-right: 20px;
-            margin: 8px 0;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 16px;
-            left: 16px;
-            width: 36px;
-            height: 36px;
-            border: none;
-            background: var(--bg-tertiary);
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-        }
-
-        .modal-close:hover {
-            background: var(--error);
-            color: white;
-        }
-
-        /* Win Modal */
-        .win-content {
-            text-align: center;
-        }
-
-        .win-content .trophy {
-            font-size: 4rem;
-            margin-bottom: 16px;
-            animation: bounce 1s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        .win-stats {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            margin: 20px 0;
-        }
-
-        .win-stat {
-            text-align: center;
-        }
-
-        .win-stat-value {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--accent);
-        }
-
-        .win-stat-label {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 24px;
-            margin-top: 32px;
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-        }
-
-        .footer a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-            transition: var(--transition);
-        }
-
-        .footer a:hover {
-            text-decoration: underline;
-        }
-
-        .footer .author {
-            margin-top: 8px;
-            font-size: 0.8rem;
-        }
-
-        /* Notes mode indicator */
-        .notes-indicator {
-            display: none;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            background: var(--warning);
-            color: #000;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 700;
-        }
-
-        .notes-indicator.active {
-            display: inline-flex;
-        }
-
-        .cell .notes {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(3, 1fr);
-            width: 100%;
-            height: 100%;
-            position: absolute;
-            inset: 0;
-            padding: 2px;
-        }
-
-        .cell .notes span {
-            font-size: 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            font-weight: 600;
-        }
-
-        /* Toast */
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            padding: 14px 24px;
-            border-radius: var(--radius-sm);
-            box-shadow: var(--shadow-xl);
-            font-size: 0.9rem;
-            font-weight: 600;
-            z-index: 2000;
-            transition: transform 0.3s ease;
-            border: 1px solid var(--border);
-        }
-
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .main-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .sidebar {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 16px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 12px;
-            }
-
-            .header {
-                padding: 12px 16px;
-            }
-
-            .header-title h1 {
-                font-size: 1.1rem;
-            }
-
-            .game-section {
-                padding: 16px;
-            }
-
-            .sidebar {
-                grid-template-columns: 1fr;
-            }
-
-            .number-pad {
-                gap: 4px;
-            }
-
-            .board {
-                border-width: 2px;
-            }
-
-            .cell:nth-child(3n) { border-left-width: 1.5px; }
-            .cell:nth-child(n+19):nth-child(-n+27),
-            .cell:nth-child(n+46):nth-child(-n+54) { border-top-width: 1.5px; }
-
-            .modal {
-                padding: 20px;
-                margin: 10px;
-            }
-        }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--bg-tertiary);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--accent-light);
-            border-radius: 3px;
-        }
-
-        /* Print hidden */
-        @media print {
-            .header-actions, .sidebar, .number-pad, .game-actions { display: none; }
-        }
+        /* ═══════════ متغیرهای تم ═══════════ */
+        :root{
+            --font-body:"Vazirmatn","IRANSansX","IRANSans","Segoe UI",Tahoma,sans-serif;
+            --bg:#eef2f1;
+            --surface:#ffffff;
+            --surface-2:#f4f7f6;
+            --ink:#12242b;
+            --ink-soft:#5a6b70;
+            --accent:#0d7a6f;
+            --accent-strong:#0a5c54;
+            --accent-soft:rgba(13,122,111,.12);
+            --gold:#e8930c;
+            --gold-soft:rgba(232,147,12,.14);
+            --danger:#d64545;
+            --danger-soft:rgba(214,69,69,.1);
+            --grid:#d7e0dd;
+            --grid-faint:rgba(18,36,43,.045);
+            --cell:#ffffff;
+            --cell-hl:#e7f2f0;
+            --cell-same:#cfe8e4;
+            --cell-sel:#b9ded8;
+            --border:#dde6e3;
+            --shadow:0 2px 8px rgba(18,36,43,.06),0 8px 24px rgba(18,36,43,.06);
+            --shadow-lg:0 8px 30px rgba(18,36,43,.12);
+            --r-lg:18px; --r-md:12px; --r-sm:8px;
+            --trans:all .25s cubic-bezier(.4,0,.2,1);
+        }
+        [data-theme="dark"]{
+            --bg:#0c1517;
+            --surface:#13211f;
+            --surface-2:#182a27;
+            --ink:#e6efec;
+            --ink-soft:#8fa39e;
+            --accent:#2dd4bf;
+            --accent-strong:#14b8a6;
+            --accent-soft:rgba(45,212,191,.14);
+            --gold:#fbbf24;
+            --gold-soft:rgba(251,191,36,.14);
+            --danger:#f87171;
+            --danger-soft:rgba(248,113,113,.12);
+            --grid:#223834;
+            --grid-faint:rgba(230,239,236,.035);
+            --cell:#13211f;
+            --cell-hl:#1a2f2b;
+            --cell-same:#1f403a;
+            --cell-sel:#26544c;
+            --border:#223834;
+            --shadow:0 2px 8px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+            --shadow-lg:0 8px 30px rgba(0,0,0,.45);
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{
+            font-family:var(--font-body);
+            background:var(--bg);
+            color:var(--ink);
+            min-height:100vh;
+            transition:background .4s,color .4s;
+            overflow-x:hidden;
+            line-height:1.6;
+        }
+
+        /* ═══════════ پس‌زمینه زنده ═══════════ */
+        .bg-grid{
+            position:fixed;inset:0;z-index:0;pointer-events:none;
+            background-image:
+                linear-gradient(var(--grid-faint) 1px,transparent 1px),
+                linear-gradient(90deg,var(--grid-faint) 1px,transparent 1px);
+            background-size:44px 44px;
+        }
+        .bg-nums{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+        .bg-nums span{
+            position:absolute;font-weight:900;color:var(--ink);
+            opacity:.035;user-select:none;line-height:1;
+            animation:drift 26s ease-in-out infinite alternate;
+        }
+        @keyframes drift{
+            from{transform:translateY(0) rotate(-6deg)}
+            to{transform:translateY(-46px) rotate(6deg)}
+        }
+
+        .container{max-width:1150px;margin:0 auto;padding:18px;position:relative;z-index:1}
+
+        /* ═══════════ هدر ═══════════ */
+        header{
+            display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+            background:var(--surface);border:1px solid var(--border);
+            border-radius:var(--r-lg);padding:14px 20px;margin-bottom:22px;box-shadow:var(--shadow);
+        }
+        .brand{display:flex;align-items:center;gap:14px}
+        /* لوگوی شبکه ۳×۳ — امضای سودوکو */
+        .logo{
+            width:46px;height:46px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+            gap:2px;padding:5px;background:var(--accent);border-radius:10px;flex-shrink:0;
+            box-shadow:0 4px 14px var(--accent-soft);transition:var(--trans);
+        }
+        .logo i{background:rgba(255,255,255,.28);border-radius:2px}
+        .logo i.f{background:#fff}
+        .brand:hover .logo{transform:rotate(-8deg) scale(1.06)}
+        .brand h1{font-size:1.35rem;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+        .brand .tag{display:block;font-size:.68rem;font-weight:500;color:var(--ink-soft)}
+        .nav{display:flex;gap:8px;flex-wrap:wrap}
+
+        .btn{
+            font-family:var(--font-body);border:none;cursor:pointer;font-weight:700;font-size:.85rem;
+            display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:var(--r-sm);
+            transition:var(--trans);white-space:nowrap;
+        }
+        .btn:active{transform:scale(.95)}
+        .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+        .btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px var(--accent-soft)}
+        .btn-primary:hover{background:var(--accent-strong);transform:translateY(-2px);box-shadow:0 8px 20px var(--accent-soft)}
+        .btn-ghost{background:var(--surface-2);color:var(--ink);border:1px solid var(--border)}
+        .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+        .btn-gold{background:var(--gold);color:#231603}
+        .btn-gold:hover{transform:translateY(-2px);filter:brightness(1.08)}
+        .btn-icon{width:42px;height:42px;padding:0;justify-content:center;font-size:1.15rem}
+
+        /* ═══════════ چیدمان اصلی ═══════════ */
+        main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+
+        .card{
+            background:var(--surface);border:1px solid var(--border);
+            border-radius:var(--r-lg);box-shadow:var(--shadow);
+        }
+
+        /* ═══════════ بخش بازی ═══════════ */
+        .game-card{padding:22px}
+        .game-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+        .timer{
+            display:flex;align-items:center;gap:10px;background:var(--surface-2);
+            border:1px solid var(--border);border-radius:var(--r-md);padding:8px 16px;
+        }
+        .timer .t-label{font-size:.68rem;color:var(--ink-soft);font-weight:600}
+        .timer .t-val{font-size:1.45rem;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:74px;text-align:center}
+        .timer.low .t-val{color:var(--danger);animation:blink .6s steps(2) infinite}
+        @keyframes blink{50%{opacity:.35}}
+
+        .badge{padding:6px 14px;border-radius:999px;font-size:.75rem;font-weight:800}
+        .b-easy{background:var(--accent-soft);color:var(--accent)}
+        .b-medium{background:var(--gold-soft);color:var(--gold)}
+        .b-hard{background:var(--danger-soft);color:var(--danger)}
+
+        /* ═══════════ جدول ═══════════ */
+        .board-wrap{display:flex;justify-content:center;margin-bottom:20px}
+        .board{
+            display:grid;grid-template-columns:repeat(9,1fr);gap:1px;background:var(--grid);
+            border:3px solid var(--accent-strong);border-radius:10px;overflow:hidden;
+            width:100%;max-width:470px;aspect-ratio:1;box-shadow:var(--shadow-lg);
+        }
+        .cell{
+            position:relative;display:flex;align-items:center;justify-content:center;
+            background:var(--cell);cursor:pointer;user-select:none;
+            font-size:clamp(1rem,3.4vw,1.5rem);font-weight:800;
+            transition:background .15s;
+        }
+        .cell:hover{background:var(--cell-hl)}
+        /* مرزهای ۳×۳ — با کلاس‌های سمت JS (سازگار با RTL) */
+        .cell.thick-l{border-left:2px solid var(--accent-strong)}
+        .cell.thick-t{border-top:2px solid var(--accent-strong)}
+        .cell.hl-area{background:var(--cell-hl)}
+        .cell.hl-same{background:var(--cell-same)}
+        .cell.selected{background:var(--cell-sel);box-shadow:inset 0 0 0 2px var(--accent)}
+        .cell.given{color:var(--ink);font-weight:900}
+        .cell.user{color:var(--accent)}
+        .cell.error{background:var(--danger-soft);color:var(--danger);animation:shake .3s}
+        .cell.pop{animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+        @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+        @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+        .notes{position:absolute;inset:2px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+        .notes b{display:flex;align-items:center;justify-content:center;font-size:.52rem;font-weight:700;color:var(--ink-soft)}
+
+        /* ═══════════ صفحه اعداد ═══════════ */
+        .pad{display:grid;grid-template-columns:repeat(9,1fr);gap:7px;max-width:470px;margin:0 auto 18px}
+        .pad button{
+            position:relative;aspect-ratio:1;border:1.5px solid var(--border);border-radius:var(--r-sm);
+            background:var(--surface-2);color:var(--ink);font-family:var(--font-body);
+            font-size:clamp(1rem,2.6vw,1.35rem);font-weight:900;cursor:pointer;transition:var(--trans);
+        }
+        .pad button small{position:absolute;bottom:3px;left:0;right:0;font-size:.55rem;font-weight:600;color:var(--ink-soft)}
+        .pad button:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 6px 14px var(--accent-soft)}
+        .pad button:active{transform:scale(.92)}
+        .pad button.done{opacity:.25;pointer-events:none}
+
+        .actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+        /* ═══════════ پنل کناری ═══════════ */
+        aside{display:flex;flex-direction:column;gap:18px}
+        .panel{padding:18px}
+        .panel h2{font-size:.95rem;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+        .panel h2 .ic{font-size:1.1rem}
+
+        .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        .stat{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px;text-align:center;transition:var(--trans)}
+        .stat:hover{transform:translateY(-2px);border-color:var(--accent)}
+        .stat b{display:block;font-size:1.35rem;font-weight:900;color:var(--accent)}
+        .stat span{font-size:.66rem;color:var(--ink-soft)}
+
+        .diffs{display:flex;flex-direction:column;gap:8px}
+        .diff{
+            display:flex;align-items:center;justify-content:space-between;padding:11px 14px;
+            border:1.5px solid var(--border);border-radius:var(--r-sm);cursor:pointer;font-weight:700;font-size:.85rem;
+            transition:var(--trans);background:var(--surface-2);
+        }
+        .diff:hover{border-color:var(--accent);transform:translateX(-3px)}
+        .diff.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+        .diff .dots{display:flex;gap:4px}
+        .diff .dots i{width:8px;height:8px;border-radius:50%;background:var(--border)}
+        .diff .dots i.f{background:var(--accent)}
+
+        .saves{display:flex;flex-direction:column;gap:8px;max-height:210px;overflow-y:auto}
+        .save-item{
+            display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;
+            background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-sm);
+            font-size:.78rem;cursor:pointer;transition:var(--trans);
+        }
+        .save-item:hover{border-color:var(--accent);transform:translateX(-2px)}
+        .save-item .meta{display:flex;flex-direction:column;gap:2px}
+        .save-item .meta small{color:var(--ink-soft);font-size:.66rem}
+        .save-item .del{color:var(--danger);cursor:pointer;padding:4px;border-radius:4px;transition:var(--trans)}
+        .save-item .del:hover{background:var(--danger-soft)}
+        .empty{font-size:.75rem;color:var(--ink-soft);text-align:center;padding:8px 0}
+
+        /* ═══════════ مودال ═══════════ */
+        .overlay{position:fixed;inset:0;background:rgba(8,16,18,.55);backdrop-filter:blur(4px);
+            display:none;align-items:center;justify-content:center;z-index:1000;padding:18px}
+        .overlay.open{display:flex}
+        .modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+            padding:30px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto;
+            box-shadow:var(--shadow-lg);animation:up .35s cubic-bezier(.34,1.3,.64,1);position:relative}
+        @keyframes up{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+        .modal h2{font-size:1.25rem;font-weight:900;color:var(--accent);display:flex;gap:10px;align-items:center;margin-bottom:16px}
+        .modal h3{font-size:.95rem;font-weight:800;margin:16px 0 6px}
+        .modal p,.modal li{font-size:.85rem;color:var(--ink-soft);line-height:1.9}
+        .modal ul{padding-right:20px}
+        .modal .x{position:absolute;top:14px;left:14px;width:34px;height:34px;border:none;border-radius:50%;
+            background:var(--surface-2);color:var(--ink);cursor:pointer;font-size:1rem;transition:var(--trans)}
+        .modal .x:hover{background:var(--danger);color:#fff;transform:rotate(90deg)}
+
+        .win{text-align:center}
+        .win .cup{font-size:4rem;animation:bounce 1.1s ease-in-out infinite}
+        @keyframes bounce{50%{transform:translateY(-14px)}}
+        .win h2{justify-content:center}
+        .win-stats{display:flex;justify-content:center;gap:30px;margin:20px 0}
+        .win-stats b{display:block;font-size:1.5rem;font-weight:900;color:var(--accent)}
+        .win-stats span{font-size:.7rem;color:var(--ink-soft)}
+
+        /* ═══════════ کانفتی ═══════════ */
+        .confetti{position:fixed;top:-14px;z-index:3000;border-radius:2px;pointer-events:none;animation:fall linear forwards}
+        @keyframes fall{to{transform:translateY(106vh) rotate(720deg)}}
+
+        /* ═══════════ اعلان ═══════════ */
+        .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,110px);
+            background:var(--surface);color:var(--ink);border:1px solid var(--border);
+            padding:13px 24px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);
+            font-size:.85rem;font-weight:700;z-index:2000;transition:transform .35s cubic-bezier(.34,1.3,.64,1)}
+        .toast.show{transform:translate(-50%,0)}
+
+        footer{text-align:center;padding:26px 16px;margin-top:34px;color:var(--ink-soft);font-size:.8rem}
+        footer a{color:var(--accent);font-weight:800;text-decoration:none}
+        footer a:hover{text-decoration:underline}
+        footer .dev{margin-top:6px;font-size:.72rem}
+
+        ::-webkit-scrollbar{width:6px;height:6px}
+        ::-webkit-scrollbar-track{background:var(--surface-2)}
+        ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+        /* ═══════════ رسپانسیو ═══════════ */
+        @media(max-width:960px){
+            main{grid-template-columns:1fr}
+            aside{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+        }
+        @media(max-width:640px){
+            .container{padding:12px}
+            aside{grid-template-columns:1fr}
+            .brand h1{font-size:1.1rem}
+            .game-card{padding:14px}
+            .board{border-width:2px}
+        }
+        @media print{.nav,.pad,.actions,aside,footer{display:none}}
     </style>
 </head>
 <body>
+
+    <!-- پس‌زمینه زنده -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-nums" aria-hidden="true">
+        <span style="top:6%;right:4%;font-size:150px;animation-delay:0s">۳</span>
+        <span style="top:55%;right:12%;font-size:110px;animation-delay:-6s">۷</span>
+        <span style="top:12%;left:8%;font-size:130px;animation-delay:-12s">۹</span>
+        <span style="bottom:8%;left:16%;font-size:160px;animation-delay:-18s">۱</span>
+        <span style="bottom:20%;right:38%;font-size:90px;animation-delay:-9s">۵</span>
+    </div>
+
     <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <div class="header-title">
-                <div class="logo">س</div>
-                <h1>سودوکو</h1>
+
+        <!-- ═══════════ هدر ═══════════ -->
+        <header>
+            <div class="brand">
+                <div class="logo" aria-hidden="true">
+                    <i class="f"></i><i></i><i></i><i></i><i class="f"></i><i></i><i></i><i></i><i class="f"></i>
+                </div>
+                <div>
+                    <h1>سودوکو <span style="color:var(--accent)">اینتل‌سافت</span></h1>
+                    <span class="tag">جدول منطقی اعداد • فارسی • رایگان</span>
+                </div>
             </div>
-            <div class="header-actions">
-                <span class="notes-indicator" id="notesIndicator">✏️ حالت یادداشت</span>
-                <button class="btn btn-secondary btn-icon" onclick="toggleTheme()" title="تغییر تم" id="themeBtn">🌙</button>
-                <button class="btn btn-secondary" onclick="showHelp()">📖 راهنما</button>
+            <nav class="nav" aria-label="منوی اصلی">
+                <button class="btn btn-ghost btn-icon" id="themeBtn" onclick="toggleTheme()" title="تغییر تم روشن/تاریک" aria-label="تغییر تم">🌙</button>
+                <button class="btn btn-ghost" onclick="openModal('helpModal')">📖 راهنما</button>
                 <button class="btn btn-primary" onclick="newGame()">🎮 بازی جدید</button>
-            </div>
+            </nav>
         </header>
 
-        <!-- Main Layout -->
-        <div class="main-layout">
-            <!-- Game Section -->
-            <div class="game-section">
-                <div class="game-info">
-                    <div class="timer">
-                        <span class="timer-icon">⏱️</span>
-                        <span id="timerDisplay">00:00</span>
-                    </div>
-                    <span class="difficulty-badge diff-easy" id="diffBadge">آسان</span>
-                </div>
-
-                <div class="board-container">
-                    <div class="board" id="board"></div>
-                </div>
-
-                <div class="number-pad" id="numberPad"></div>
-
-                <div class="game-actions">
-                    <button class="btn btn-secondary" onclick="toggleNotes()">✏️ یادداشت</button>
-                    <button class="btn btn-secondary" onclick="eraseCell()">🧹 پاک کردن</button>
-                    <button class="btn btn-secondary" onclick="getHint()">💡 راهنمایی</button>
-                    <button class="btn btn-secondary" onclick="undoMove()">↩️ برگشت</button>
-                    <button class="btn btn-success" onclick="saveGame()">💾 ذخیره</button>
-                    <button class="btn btn-secondary" onclick="checkBoard()">✅ بررسی</button>
-                </div>
-            </div>
-
-            <!-- Sidebar -->
-            <div class="sidebar">
-                <!-- Difficulty -->
-                <div class="panel">
-                    <div class="panel-title"><span>🎯</span> سطح دشواری</div>
-                    <div class="diff-selector">
-                        <div class="diff-option active" data-diff="easy" onclick="setDifficulty('easy')">
-                            <span>آسان</span>
-                            <div class="diff-dots">
-                                <div class="diff-dot filled"></div>
-                                <div class="diff-dot"></div>
-                                <div class="diff-dot"></div>
-                            </div>
-                        </div>
-                        <div class="diff-option" data-diff="medium" onclick="setDifficulty('medium')">
-                            <span>متوسط</span>
-                            <div class="diff-dots">
-                                <div class="diff-dot filled"></div>
-                                <div class="diff-dot filled"></div>
-                                <div class="diff-dot"></div>
-                            </div>
-                        </div>
-                        <div class="diff-option" data-diff="hard" onclick="setDifficulty('hard')">
-                            <span>حرفه‌ای</span>
-                            <div class="diff-dots">
-                                <div class="diff-dot filled"></div>
-                                <div class="diff-dot filled"></div>
-                                <div class="diff-dot filled"></div>
-                            </div>
+        <main>
+            <!-- ═══════════ بخش بازی ═══════════ -->
+            <section class="card game-card" aria-label="جدول بازی سودوکو">
+                <div class="game-top">
+                    <div class="timer" id="timerBox">
+                        <span aria-hidden="true">⏱️</span>
+                        <div>
+                            <div class="t-label">زمان سپری‌شده</div>
+                            <div class="t-val" id="timerVal" aria-live="polite">۰۰:۰۰</div>
                         </div>
                     </div>
+                    <span class="badge b-easy" id="diffBadge">آسان</span>
                 </div>
 
-                <!-- Stats -->
-                <div class="panel">
-                    <div class="panel-title"><span>📊</span> آمار بازی</div>
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <div class="stat-value" id="statGames">0</div>
-                            <div class="stat-label">بازی انجام شده</div>
+                <div class="board-wrap">
+                    <div class="board" id="board" role="grid" aria-label="جدول ۹ در ۹ سودوکو"></div>
+                </div>
+
+                <div class="pad" id="pad" aria-label="صفحه ورود اعداد"></div>
+
+                <div class="actions">
+                    <button class="btn btn-ghost" id="notesBtn" onclick="toggleNotes()">✏️ یادداشت</button>
+                    <button class="btn btn-ghost" onclick="eraseCell()">🧹 پاک کردن</button>
+                    <button class="btn btn-ghost" onclick="getHint()">💡 راهنمایی</button>
+                    <button class="btn btn-ghost" onclick="undoMove()">↩️ برگشت</button>
+                    <button class="btn btn-ghost" onclick="checkBoard()">✅ بررسی</button>
+                    <button class="btn btn-gold" onclick="saveGame()">💾 ذخیره بازی</button>
+                </div>
+            </section>
+
+            <!-- ═══════════ پنل کناری ═══════════ -->
+            <aside>
+                <section class="card panel" aria-label="سطح دشواری">
+                    <h2><span class="ic">🎯</span> سطح دشواری</h2>
+                    <div class="diffs">
+                        <div class="diff on" data-d="easy" onclick="setDiff('easy')" role="button" tabindex="0">
+                            <span>آسان</span><span class="dots"><i class="f"></i><i></i><i></i></span>
                         </div>
-                        <div class="stat-item">
-                            <div class="stat-value" id="statWins">0</div>
-                            <div class="stat-label">برد</div>
+                        <div class="diff" data-d="medium" onclick="setDiff('medium')" role="button" tabindex="0">
+                            <span>متوسط</span><span class="dots"><i class="f"></i><i class="f"></i><i></i></span>
                         </div>
-                        <div class="stat-item">
-                            <div class="stat-value" id="statBest">--:--</div>
-                            <div class="stat-label">بهترین زمان</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-value" id="statHints">0</div>
-                            <div class="stat-label">راهنمایی</div>
+                        <div class="diff" data-d="hard" onclick="setDiff('hard')" role="button" tabindex="0">
+                            <span>حرفه‌ای</span><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i></span>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- Saved Games -->
-                <div class="panel">
-                    <div class="panel-title"><span>💾</span> بازی‌های ذخیره شده</div>
-                    <div class="saved-list" id="savedList">
-                        <p style="font-size:0.8rem;color:var(--text-secondary);text-align:center;">بازی ذخیره‌ای وجود ندارد</p>
+                <section class="card panel" aria-label="آمار بازی">
+                    <h2><span class="ic">📊</span> آمار شما</h2>
+                    <div class="stats">
+                        <div class="stat"><b id="stGames">۰</b><span>بازی</span></div>
+                        <div class="stat"><b id="stWins">۰</b><span>برد</span></div>
+                        <div class="stat"><b id="stBest">—</b><span>بهترین زمان</span></div>
+                        <div class="stat"><b id="stHints">۰</b><span>راهنمایی</span></div>
                     </div>
-                </div>
-            </div>
-        </div>
+                </section>
 
-        <!-- Footer -->
-        <footer class="footer">
-            <p>طراحی و توسعه توسط <a href="https://intellsoft.ir" target="_blank" rel="noopener">اینتل‌سافت</a></p>
-            <p class="author">علی عباسپور | تمامی حقوق محفوظ است © 2026</p>
+                <section class="card panel" aria-label="بازی‌های ذخیره‌شده">
+                    <h2><span class="ic">💾</span> بازی‌های ذخیره‌شده</h2>
+                    <div class="saves" id="saves"></div>
+                </section>
+            </aside>
+        </main>
+
+        <!-- ═══════════ پاورقی ═══════════ -->
+        <footer>
+            <p>طراحی و توسعه در <a href="https://intellsoft.ir" target="_blank" rel="noopener">اینتل‌سافت</a></p>
+            <p class="dev">علی عباسپور • © ۲۰۲۶ — بدون هیچ وابستگی خارجی، کاملاً در مرورگر شما</p>
         </footer>
     </div>
 
-    <!-- Help Modal -->
-    <div class="modal-overlay" id="helpModal">
-        <div class="modal" style="position:relative;">
-            <button class="modal-close" onclick="closeHelp()">✕</button>
+    <!-- ═══════════ مودال راهنما ═══════════ -->
+    <div class="overlay" id="helpModal" role="dialog" aria-modal="true" aria-label="راهنمای بازی">
+        <div class="modal">
+            <button class="x" onclick="closeModal('helpModal')" aria-label="بستن">✕</button>
             <h2>📖 راهنمای بازی سودوکو</h2>
-            
             <h3>🎯 هدف بازی</h3>
-            <p>جدول ۹×۹ را با اعداد ۱ تا ۹ پر کنید به طوری که:</p>
-            <ul>
-                <li>هر <strong>سطر</strong> شامل اعداد ۱ تا ۹ بدون تکرار باشد</li>
-                <li>هر <strong>ستون</strong> شامل اعداد ۱ تا ۹ بدون تکرار باشد</li>
-                <li>هر <strong>مربع ۳×۳</strong> شامل اعداد ۱ تا ۹ بدون تکرار باشد</li>
-            </ul>
-
+            <p>جدول ۹×۹ را با اعداد ۱ تا ۹ پر کنید، به‌طوری‌که در هر سطر، هر ستون و هر مربع ۳×۳، اعداد ۱ تا ۹ بدون تکرار باشند.</p>
             <h3>🎮 نحوه بازی</h3>
             <ul>
-                <li>روی یک خانه خالی کلیک کنید تا انتخاب شود</li>
-                <li>از صفحه‌کلید عدد یا دکمه‌های زیر جدول استفاده کنید</li>
-                <li>خانه‌های پررنگ (داده‌شده) قابل تغییر نیستند</li>
-                <li>خانه‌های آبی‌رنگ ورودی شما هستند</li>
+                <li>روی یک خانه خالی بزنید، سپس عدد را از صفحه‌کلید یا دکمه‌ها انتخاب کنید.</li>
+                <li>خانه‌های پررنگ داده‌های اولیه‌اند و قابل تغییر نیستند.</li>
+                <li>خانه‌های هم‌رنگ، اعداد مشابه را در کل جدول نشان می‌دهند.</li>
             </ul>
-
             <h3>✏️ حالت یادداشت</h3>
-            <p>با فعال کردن حالت یادداشت، می‌توانید اعداد احتمالی را در خانه‌ها یادداشت کنید. این قابلیت برای حل پازل‌های سخت بسیار مفید است.</p>
-
-            <h3>💡 راهنمایی</h3>
-            <p>دکمه راهنمایی یک خانه خالی را با عدد صحیح پر می‌کند. استفاده زیاد از راهنمایی امتیاز شما را کاهش می‌دهد.</p>
-
-            <h3>💾 ذخیره بازی</h3>
-            <p>در هر لحظه می‌توانید بازی را ذخیره کنید و بعداً ادامه دهید. بازی‌ها در مرورگر شما ذخیره می‌شوند.</p>
-
-            <h3>⌨️ کلیدهای میانبر</h3>
+            <p>برای ثبت اعداد احتمالی در هر خانه — مناسب پازل‌های سخت.</p>
+            <h3>⌨️ میان‌برها</h3>
             <ul>
-                <li><strong>۱-۹:</strong> وارد کردن عدد</li>
-                <li><strong>Backspace/Delete:</strong> پاک کردن خانه</li>
-                <li><strong>N:</strong> تغییر حالت یادداشت</li>
-                <li><strong>Ctrl+Z:</strong> برگشت</li>
-                <li><strong>Ctrl+S:</strong> ذخیره بازی</li>
+                <li><b>۱–۹:</b> ورود عدد &nbsp;•&nbsp; <b>Delete:</b> پاک کردن</li>
+                <li><b>N:</b> یادداشت &nbsp;•&nbsp; <b>Ctrl+Z:</b> برگشت &nbsp;•&nbsp; <b>Ctrl+S:</b> ذخیره</li>
+                <li><b>جهت‌نما:</b> جابه‌جایی بین خانه‌ها</li>
             </ul>
-
-            <h3>🌙 تم تاریک/روشن</h3>
-            <p>با کلیک روی آیکون ماه/خورشید در بالای صفحه، تم را تغییر دهید.</p>
-
-            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center;">
-                <p style="font-size:0.8rem;">طراحی: <a href="https://intellsoft.ir" target="_blank" style="color:var(--accent);">اینتل‌سافت</a> - علی عباسپور</p>
-            </div>
+            <h3>💾 ذخیره خودکار</h3>
+            <p>بازی شما به‌صورت خودکار در مرورگر ذخیره می‌شود و پس از بستن صفحه هم باقی می‌ماند.</p>
         </div>
     </div>
 
-    <!-- Win Modal -->
-    <div class="modal-overlay" id="winModal">
-        <div class="modal win-content">
-            <div class="trophy">🏆</div>
-            <h2 style="justify-content:center;">تبریک! شما بردید!</h2>
+    <!-- ═══════════ مودال برد ═══════════ -->
+    <div class="overlay" id="winModal" role="dialog" aria-modal="true" aria-label="پایان بازی">
+        <div class="modal win">
+            <div class="cup" aria-hidden="true">🏆</div>
+            <h2>آفرین! جدول را حل کردید</h2>
             <div class="win-stats">
-                <div class="win-stat">
-                    <div class="win-stat-value" id="winTime">00:00</div>
-                    <div class="win-stat-label">زمان</div>
-                </div>
-                <div class="win-stat">
-                    <div class="win-stat-value" id="winDiff">آسان</div>
-                    <div class="win-stat-label">سطح</div>
-                </div>
-                <div class="win-stat">
-                    <div class="win-stat-value" id="winHints">0</div>
-                    <div class="win-stat-label">راهنمایی</div>
-                </div>
+                <div><b id="wTime">۰۰:۰۰</b><span>زمان</span></div>
+                <div><b id="wDiff">آسان</b><span>سطح</span></div>
+                <div><b id="wHints">۰</b><span>راهنمایی</span></div>
             </div>
-            <button class="btn btn-primary" onclick="closeWin(); newGame();" style="margin-top:16px;">🎮 بازی جدید</button>
+            <button class="btn btn-primary" onclick="closeModal('winModal');newGame()">🎮 بازی بعدی</button>
         </div>
     </div>
 
-    <!-- Toast -->
-    <div class="toast" id="toast"></div>
+    <div class="toast" id="toast" role="status"></div>
 
     <script>
-        // ===== Game State =====
-        let board = [];
-        let solution = [];
-        let given = [];
-        let notes = Array(81).fill(null).map(() => new Set());
-        let selectedCell = -1;
-        let notesMode = false;
-        let timer = 0;
-        let timerInterval = null;
-        let difficulty = 'easy';
-        let history = [];
-        let hintsUsed = 0;
-        let gameActive = false;
+    /* ═══════════ وضعیت بازی ═══════════ */
+    let board=[],solution=[],given=[],notes=[],selected=-1,notesMode=false,
+        timer=0,tick=null,diff='easy',history=[],hints=0,active=false;
+    let stats=JSON.parse(localStorage.getItem('is_stats')||'{"games":0,"wins":0,"best":null,"hints":0}');
 
-        // ===== Stats =====
-        let stats = JSON.parse(localStorage.getItem('sudoku_stats') || '{"games":0,"wins":0,"bestTime":null,"hints":0}');
+    const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+    const fmt=s=>fa(String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'));
 
-        // ===== Initialize =====
-        function init() {
-            loadTheme();
-            updateStats();
-            loadSavedGames();
-            newGame();
-            setupKeyboard();
-        }
+    /* ═══════════ تولید پازل ═══════════ */
+    function gen(){const g=Array(81).fill(0);fill(g);return g}
+    function fill(g){
+        const e=g.indexOf(0);if(e<0)return true;
+        for(const n of shuf([1,2,3,4,5,6,7,8,9])){
+            if(ok(g,e,n)){g[e]=n;if(fill(g))return true;g[e]=0}
+        }return false;
+    }
+    function ok(g,p,n){
+        const r=Math.floor(p/9),c=p%9;
+        for(let i=0;i<9;i++)if(g[r*9+i]===n||g[i*9+c]===n)return false;
+        const br=Math.floor(r/3)*3,bc=Math.floor(c/3)*3;
+        for(let i=br;i<br+3;i++)for(let j=bc;j<bc+3;j++)if(g[i*9+j]===n)return false;
+        return true;
+    }
+    function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+    function puzzle(sol,d){
+        const p=[...sol],cut=d==='easy'?36:d==='medium'?46:55;
+        let rm=0;for(const i of shuf([...Array(81).keys()])){if(rm>=cut)break;p[i]=0;rm++}
+        return p;
+    }
 
-        // ===== Sudoku Generator =====
-        function generateSudoku() {
-            let grid = Array(81).fill(0);
-            fillGrid(grid);
-            return grid;
-        }
+    /* ═══════════ راه‌اندازی ═══════════ */
+    function newGame(){
+        solution=gen();board=puzzle(solution,diff);given=board.map(v=>v!==0);
+        notes=Array(81).fill(0).map(()=>new Set());
+        selected=-1;history=[];hints=0;active=true;
+        stats.games++;persist();drawStats();
+        render();renderPad();startTimer();setBadge();
+    }
 
-        function fillGrid(grid) {
-            let empty = grid.indexOf(0);
-            if (empty === -1) return true;
+    /* ═══════════ رندر جدول ═══════════ */
+    function render(){
+        const b=document.getElementById('board');b.innerHTML='';
+        for(let i=0;i<81;i++){
+            const c=document.createElement('div');
+            c.className='cell';c.dataset.i=i;c.setAttribute('role','gridcell');
+            /* مرزهای ۳×۳ — مستقل از جهت صفحه (RTL/LTR) */
+            const colL=8-(i%9),row=Math.floor(i/9);
+            if(colL===3||colL===6)c.classList.add('thick-l');
+            if(row===3||row===6)c.classList.add('thick-t');
+            c.onclick=()=>{if(active){selected=i;render()}};
 
-            let nums = shuffle([1,2,3,4,5,6,7,8,9]);
-            for (let n of nums) {
-                if (isValid(grid, empty, n)) {
-                    grid[empty] = n;
-                    if (fillGrid(grid)) return true;
-                    grid[empty] = 0;
-                }
+            if(given[i]){c.classList.add('given');c.textContent=fa(board[i])}
+            else if(board[i]){
+                c.classList.add('user');c.textContent=fa(board[i]);
+                if(board[i]!==solution[i])c.classList.add('error');
             }
-            return false;
-        }
-
-        function isValid(grid, pos, num) {
-            let row = Math.floor(pos / 9);
-            let col = pos % 9;
-
-            for (let i = 0; i < 9; i++) {
-                if (grid[row * 9 + i] === num) return false;
-                if (grid[i * 9 + col] === num) return false;
+            else if(notes[i].size){
+                const nd=document.createElement('div');nd.className='notes';
+                for(let n=1;n<=9;n++){const s=document.createElement('b');s.textContent=notes[i].has(n)?fa(n):'';nd.appendChild(s)}
+                c.appendChild(nd);
             }
-
-            let boxRow = Math.floor(row / 3) * 3;
-            let boxCol = Math.floor(col / 3) * 3;
-            for (let r = boxRow; r < boxRow + 3; r++) {
-                for (let c = boxCol; c < boxCol + 3; c++) {
-                    if (grid[r * 9 + c] === num) return false;
-                }
-            }
-            return true;
+            b.appendChild(c);
         }
+        highlight();
+    }
 
-        function shuffle(arr) {
-            for (let i = arr.length - 1; i > 0; i--) {
-                let j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-            return arr;
-        }
-
-        function createPuzzle(sol, diff) {
-            let puzzle = [...sol];
-            let cellsToRemove;
-            switch(diff) {
-                case 'easy': cellsToRemove = 35; break;
-                case 'medium': cellsToRemove = 45; break;
-                case 'hard': cellsToRemove = 55; break;
-                default: cellsToRemove = 40;
-            }
-
-            let positions = shuffle([...Array(81).keys()]);
-            let removed = 0;
-            for (let pos of positions) {
-                if (removed >= cellsToRemove) break;
-                let backup = puzzle[pos];
-                puzzle[pos] = 0;
-                removed++;
-            }
-            return puzzle;
-        }
-
-        // ===== Game Functions =====
-        function newGame() {
-            solution = generateSudoku();
-            board = createPuzzle(solution, difficulty);
-            given = board.map(v => v !== 0);
-            notes = Array(81).fill(null).map(() => new Set());
-            selectedCell = -1;
-            history = [];
-            hintsUsed = 0;
-            gameActive = true;
-
-            stats.games++;
-            saveStats();
-            updateStats();
-
-            renderBoard();
-            renderNumberPad();
-            startTimer();
-            updateDiffBadge();
-        }
-
-        function renderBoard() {
-            const boardEl = document.getElementById('board');
-            boardEl.innerHTML = '';
-            for (let i = 0; i < 81; i++) {
-                const cell = document.createElement('div');
-                cell.className = 'cell';
-                cell.dataset.index = i;
-                cell.onclick = () => selectCell(i);
-
-                if (given[i]) {
-                    cell.classList.add('given');
-                    cell.textContent = board[i];
-                } else if (board[i] !== 0) {
-                    cell.classList.add('user-input');
-                    cell.textContent = board[i];
-                    if (board[i] !== solution[i]) {
-                        cell.classList.add('error');
-                    }
-                } else if (notes[i].size > 0) {
-                    renderNotes(cell, notes[i]);
-                }
-
-                boardEl.appendChild(cell);
-            }
-            highlightRelated();
-        }
-
-        function renderNotes(cell, noteSet) {
-            const notesDiv = document.createElement('div');
-            notesDiv.className = 'notes';
-            for (let n = 1; n <= 9; n++) {
-                const span = document.createElement('span');
-                span.textContent = noteSet.has(n) ? n : '';
-                notesDiv.appendChild(span);
-            }
-            cell.appendChild(notesDiv);
-        }
-
-        function selectCell(index) {
-            if (!gameActive) return;
-            selectedCell = index;
-            renderBoard();
-        }
-
-        function highlightRelated() {
-            if (selectedCell === -1) return;
-            const cells = document.querySelectorAll('.cell');
-            const row = Math.floor(selectedCell / 9);
-            const col = selectedCell % 9;
-            const boxRow = Math.floor(row / 3) * 3;
-            const boxCol = Math.floor(col / 3) * 3;
-
-            cells.forEach((cell, i) => {
-                const r = Math.floor(i / 9);
-                const c = i % 9;
-                const br = Math.floor(r / 3) * 3;
-                const bc = Math.floor(c / 3) * 3;
-
-                if (r === row || c === col || (br === boxRow && bc === boxCol)) {
-                    cell.classList.add('highlighted');
-                }
-                if (i === selectedCell) {
-                    cell.classList.add('selected');
-                }
-            });
-        }
-
-        function inputNumber(num) {
-            if (!gameActive || selectedCell === -1 || given[selectedCell]) return;
-
-            if (notesMode) {
-                history.push({ index: selectedCell, value: board[selectedCell], notes: new Set(notes[selectedCell]) });
-                if (notes[selectedCell].has(num)) {
-                    notes[selectedCell].delete(num);
-                } else {
-                    notes[selectedCell].add(num);
-                }
-                board[selectedCell] = 0;
-            } else {
-                history.push({ index: selectedCell, value: board[selectedCell], notes: new Set(notes[selectedCell]) });
-                board[selectedCell] = num;
-                notes[selectedCell].clear();
-
-                if (num === solution[selectedCell]) {
-                    // Remove this number from notes in same row/col/box
-                    removeNoteFromPeers(selectedCell, num);
-                }
-            }
-
-            renderBoard();
-            renderNumberPad();
-            checkWin();
-        }
-
-        function removeNoteFromPeers(pos, num) {
-            const row = Math.floor(pos / 9);
-            const col = pos % 9;
-            const boxRow = Math.floor(row / 3) * 3;
-            const boxCol = Math.floor(col / 3) * 3;
-
-            for (let i = 0; i < 9; i++) {
-                notes[row * 9 + i].delete(num);
-                notes[i * 9 + col].delete(num);
-            }
-            for (let r = boxRow; r < boxRow + 3; r++) {
-                for (let c = boxCol; c < boxCol + 3; c++) {
-                    notes[r * 9 + c].delete(num);
-                }
-            }
-        }
-
-        function eraseCell() {
-            if (!gameActive || selectedCell === -1 || given[selectedCell]) return;
-            history.push({ index: selectedCell, value: board[selectedCell], notes: new Set(notes[selectedCell]) });
-            board[selectedCell] = 0;
-            notes[selectedCell].clear();
-            renderBoard();
-            renderNumberPad();
-        }
-
-        function undoMove() {
-            if (history.length === 0) return;
-            const last = history.pop();
-            board[last.index] = last.value;
-            notes[last.index] = last.notes;
-            renderBoard();
-            renderNumberPad();
-            showToast('↩️ حرکت برگشت داده شد');
-        }
-
-        function getHint() {
-            if (!gameActive) return;
-            let emptyCells = [];
-            for (let i = 0; i < 81; i++) {
-                if (board[i] === 0 || board[i] !== solution[i]) {
-                    emptyCells.push(i);
-                }
-            }
-            if (emptyCells.length === 0) return;
-
-            const hintCell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
-            history.push({ index: hintCell, value: board[hintCell], notes: new Set(notes[hintCell]) });
-            board[hintCell] = solution[hintCell];
-            notes[hintCell].clear();
-            given[hintCell] = true;
-            hintsUsed++;
-            stats.hints++;
-            saveStats();
-            updateStats();
-
-            selectedCell = hintCell;
-            renderBoard();
-            renderNumberPad();
-
-            const cell = document.querySelectorAll('.cell')[hintCell];
-            cell.classList.add('correct-anim');
-            showToast('💡 یک خانه پر شد!');
-            checkWin();
-        }
-
-        function checkBoard() {
-            if (!gameActive) return;
-            let errors = 0;
-            for (let i = 0; i < 81; i++) {
-                if (board[i] !== 0 && board[i] !== solution[i]) {
-                    errors++;
-                }
-            }
-            if (errors === 0) {
-                let empty = board.filter(v => v === 0).length;
-                if (empty === 0) {
-                    showToast('✅ جدول کامل و صحیح است!');
-                } else {
-                    showToast(`✅ تا اینجا صحیح است! ${empty} خانه باقی مانده`);
-                }
-            } else {
-                showToast(`❌ ${errors} خطا وجود دارد`);
-            }
-        }
-
-        function checkWin() {
-            for (let i = 0; i < 81; i++) {
-                if (board[i] !== solution[i]) return;
-            }
-            // Win!
-            gameActive = false;
-            stopTimer();
-            stats.wins++;
-            if (stats.bestTime === null || timer < stats.bestTime) {
-                stats.bestTime = timer;
-            }
-            saveStats();
-            updateStats();
-
-            document.getElementById('winTime').textContent = formatTime(timer);
-            document.getElementById('winDiff').textContent = getDiffName(difficulty);
-            document.getElementById('winHints').textContent = hintsUsed;
-            document.getElementById('winModal').classList.add('active');
-        }
-
-        // ===== Number Pad =====
-        function renderNumberPad() {
-            const pad = document.getElementById('numberPad');
-            pad.innerHTML = '';
-            for (let n = 1; n <= 9; n++) {
-                const btn = document.createElement('button');
-                btn.className = 'num-btn';
-                btn.textContent = n;
-                btn.onclick = () => inputNumber(n);
-
-                // Check if number is complete
-                let count = board.filter(v => v === n).length;
-                if (count >= 9) btn.classList.add('completed');
-
-                pad.appendChild(btn);
-            }
-        }
-
-        // ===== Timer =====
-        function startTimer() {
-            stopTimer();
-            timer = 0;
-            updateTimerDisplay();
-            timerInterval = setInterval(() => {
-                timer++;
-                updateTimerDisplay();
-            }, 1000);
-        }
-
-        function stopTimer() {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
-        }
-
-        function updateTimerDisplay() {
-            document.getElementById('timerDisplay').textContent = formatTime(timer);
-        }
-
-        function formatTime(seconds) {
-            const m = Math.floor(seconds / 60).toString().padStart(2, '0');
-            const s = (seconds % 60).toString().padStart(2, '0');
-            return `${m}:${s}`;
-        }
-
-        // ===== Difficulty =====
-        function setDifficulty(diff) {
-            difficulty = diff;
-            document.querySelectorAll('.diff-option').forEach(el => {
-                el.classList.toggle('active', el.dataset.diff === diff);
-            });
-            newGame();
-        }
-
-        function updateDiffBadge() {
-            const badge = document.getElementById('diffBadge');
-            badge.className = 'difficulty-badge';
-            switch(difficulty) {
-                case 'easy': badge.classList.add('diff-easy'); badge.textContent = 'آسان'; break;
-                case 'medium': badge.classList.add('diff-medium'); badge.textContent = 'متوسط'; break;
-                case 'hard': badge.classList.add('diff-hard'); badge.textContent = 'حرفه‌ای'; break;
-            }
-        }
-
-        function getDiffName(diff) {
-            switch(diff) {
-                case 'easy': return 'آسان';
-                case 'medium': return 'متوسط';
-                case 'hard': return 'حرفه‌ای';
-            }
-        }
-
-        // ===== Notes Mode =====
-        function toggleNotes() {
-            notesMode = !notesMode;
-            document.getElementById('notesIndicator').classList.toggle('active', notesMode);
-            showToast(notesMode ? '✏️ حالت یادداشت فعال شد' : '✏️ حالت یادداشت غیرفعال شد');
-        }
-
-        // ===== Save/Load =====
-        function saveGame() {
-            if (!gameActive) return;
-            const saveData = {
-                board: [...board],
-                solution: [...solution],
-                given: [...given],
-                notes: notes.map(s => [...s]),
-                timer: timer,
-                difficulty: difficulty,
-                hintsUsed: hintsUsed,
-                history: history.map(h => ({...h, notes: [...h.notes]})),
-                timestamp: Date.now()
-            };
-
-            let saves = JSON.parse(localStorage.getItem('sudoku_saves') || '[]');
-            saves.unshift(saveData);
-            if (saves.length > 10) saves = saves.slice(0, 10);
-            localStorage.setItem('sudoku_saves', JSON.stringify(saves));
-
-            loadSavedGames();
-            showToast('💾 بازی ذخیره شد');
-        }
-
-        function loadGame(index) {
-            let saves = JSON.parse(localStorage.getItem('sudoku_saves') || '[]');
-            if (!saves[index]) return;
-
-            const data = saves[index];
-            board = data.board;
-            solution = data.solution;
-            given = data.given;
-            notes = data.notes.map(arr => new Set(arr));
-            timer = data.timer;
-            difficulty = data.difficulty;
-            hintsUsed = data.hintsUsed || 0;
-            history = (data.history || []).map(h => ({...h, notes: new Set(h.notes)}));
-            selectedCell = -1;
-            gameActive = true;
-
-            setDifficultyUI(difficulty);
-            renderBoard();
-            renderNumberPad();
-            updateTimerDisplay();
-            updateDiffBadge();
-
-            stopTimer();
-            timerInterval = setInterval(() => {
-                timer++;
-                updateTimerDisplay();
-            }, 1000);
-
-            showToast('📂 بازی بارگذاری شد');
-        }
-
-        function deleteSave(index) {
-            let saves = JSON.parse(localStorage.getItem('sudoku_saves') || '[]');
-            saves.splice(index, 1);
-            localStorage.setItem('sudoku_saves', JSON.stringify(saves));
-            loadSavedGames();
-            showToast('🗑️ بازی حذف شد');
-        }
-
-        function loadSavedGames() {
-            const list = document.getElementById('savedList');
-            let saves = JSON.parse(localStorage.getItem('sudoku_saves') || '[]');
-
-            if (saves.length === 0) {
-                list.innerHTML = '<p style="font-size:0.8rem;color:var(--text-secondary);text-align:center;">بازی ذخیره‌ای وجود ندارد</p>';
-                return;
-            }
-
-            list.innerHTML = '';
-            saves.forEach((save, i) => {
-                const item = document.createElement('div');
-                item.className = 'saved-item';
-                const date = new Date(save.timestamp);
-                const timeStr = `${date.getFullYear()}/${(date.getMonth()+1).toString().padStart(2,'0')}/${date.getDate().toString().padStart(2,'0')} - ${date.getHours().toString().padStart(2,'0')}:${date.getMinutes().toString().padStart(2,'0')}`;
-                item.innerHTML = `
-                    <div class="saved-item-info" onclick="loadGame(${i})">
-                        <span>${getDiffName(save.difficulty)} - ${formatTime(save.timer)}</span>
-                        <span class="saved-item-time">${timeStr}</span>
-                    </div>
-                    <span class="saved-item-delete" onclick="event.stopPropagation();deleteSave(${i})">🗑️</span>
-                `;
-                list.appendChild(item);
-            });
-        }
-
-        function setDifficultyUI(diff) {
-            document.querySelectorAll('.diff-option').forEach(el => {
-                el.classList.toggle('active', el.dataset.diff === diff);
-            });
-        }
-
-        // ===== Stats =====
-        function updateStats() {
-            document.getElementById('statGames').textContent = stats.games;
-            document.getElementById('statWins').textContent = stats.wins;
-            document.getElementById('statBest').textContent = stats.bestTime !== null ? formatTime(stats.bestTime) : '--:--';
-            document.getElementById('statHints').textContent = stats.hints;
-        }
-
-        function saveStats() {
-            localStorage.setItem('sudoku_stats', JSON.stringify(stats));
-        }
-
-        // ===== Theme =====
-        function toggleTheme() {
-            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-            document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
-            localStorage.setItem('sudoku_theme', isDark ? 'light' : 'dark');
-        }
-
-        function loadTheme() {
-            const theme = localStorage.getItem('sudoku_theme') || 'light';
-            document.documentElement.setAttribute('data-theme', theme);
-            document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀️' : '🌙';
-        }
-
-        // ===== Keyboard =====
-        function setupKeyboard() {
-            document.addEventListener('keydown', (e) => {
-                if (e.key >= '1' && e.key <= '9') {
-                    inputNumber(parseInt(e.key));
-                } else if (e.key === 'Backspace' || e.key === 'Delete') {
-                    eraseCell();
-                } else if (e.key === 'n' || e.key === 'N') {
-                    toggleNotes();
-                } else if (e.ctrlKey && e.key === 'z') {
-                    e.preventDefault();
-                    undoMove();
-                } else if (e.ctrlKey && e.key === 's') {
-                    e.preventDefault();
-                    saveGame();
-                } else if (e.key === 'ArrowUp' && selectedCell >= 9) {
-                    selectCell(selectedCell - 9);
-                } else if (e.key === 'ArrowDown' && selectedCell < 72) {
-                    selectCell(selectedCell + 9);
-                } else if (e.key === 'ArrowLeft' && selectedCell % 9 < 8) {
-                    selectCell(selectedCell + 1);
-                } else if (e.key === 'ArrowRight' && selectedCell % 9 > 0) {
-                    selectCell(selectedCell - 1);
-                }
-            });
-        }
-
-        // ===== Modals =====
-        function showHelp() {
-            document.getElementById('helpModal').classList.add('active');
-        }
-
-        function closeHelp() {
-            document.getElementById('helpModal').classList.remove('active');
-        }
-
-        function closeWin() {
-            document.getElementById('winModal').classList.remove('active');
-        }
-
-        // Close modals on overlay click
-        document.querySelectorAll('.modal-overlay').forEach(overlay => {
-            overlay.addEventListener('click', (e) => {
-                if (e.target === overlay) {
-                    overlay.classList.remove('active');
-                }
-            });
+    function highlight(){
+        const cells=document.querySelectorAll('.cell');
+        if(selected<0)return;
+        const sr=Math.floor(selected/9),sc=selected%9,
+              br=Math.floor(sr/3)*3,bc=Math.floor(sc/3)*3,sv=board[selected];
+        cells.forEach((c,i)=>{
+            const r=Math.floor(i/9),col=i%9;
+            if(r===sr||col===sc||(Math.floor(r/3)*3===br&&Math.floor(col/3)*3===bc))c.classList.add('hl-area');
+            if(sv&&board[i]===sv&&i!==selected)c.classList.add('hl-same');
+            if(i===selected)c.classList.add('selected');
         });
+    }
 
-        // ===== Toast =====
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2500);
+    /* ═══════════ صفحه اعداد ═══════════ */
+    function renderPad(){
+        const p=document.getElementById('pad');p.innerHTML='';
+        for(let n=1;n<=9;n++){
+            const b=document.createElement('button');
+            const left=9-board.filter(v=>v===n).length;
+            b.innerHTML=fa(n)+'<small>'+fa(left)+'</small>';
+            if(left<=0)b.classList.add('done');
+            b.onclick=()=>input(n);
+            p.appendChild(b);
         }
+    }
 
-        // ===== Start =====
-        init();
+    /* ═══════════ ورودی ═══════════ */
+    function input(n){
+        if(!active||selected<0||given[selected])return;
+        history.push({i:selected,v:board[selected],n:new Set(notes[selected])});
+        if(notesMode){
+            notes[selected].has(n)?notes[selected].delete(n):notes[selected].add(n);
+            board[selected]=0;
+        }else{
+            board[selected]=n;notes[selected].clear();
+            if(n===solution[selected]){
+                clearPeerNotes(selected,n);
+                const cell=document.querySelectorAll('.cell')[selected];
+                if(cell)cell.classList.add('pop');
+            }
+        }
+        render();renderPad();checkWin();
+    }
+    function clearPeerNotes(p,n){
+        const r=Math.floor(p/9),c=p%9,br=Math.floor(r/3)*3,bc=Math.floor(c/3)*3;
+        for(let i=0;i<9;i++){notes[r*9+i].delete(n);notes[i*9+c].delete(n)}
+        for(let i=br;i<br+3;i++)for(let j=bc;j<bc+3;j++)notes[i*9+j].delete(n);
+    }
+    function eraseCell(){
+        if(!active||selected<0||given[selected])return;
+        history.push({i:selected,v:board[selected],n:new Set(notes[selected])});
+        board[selected]=0;notes[selected].clear();render();renderPad();
+    }
+    function undoMove(){
+        if(!history.length)return;
+        const h=history.pop();board[h.i]=h.v;notes[h.i]=h.n;
+        render();renderPad();toast('↩️ حرکت قبلی برگشت');
+    }
+    function getHint(){
+        if(!active)return;
+        const empty=[...Array(81).keys()].filter(i=>board[i]!==solution[i]);
+        if(!empty.length)return;
+        const i=empty[Math.floor(Math.random()*empty.length)];
+        history.push({i,v:board[i],n:new Set(notes[i])});
+        board[i]=solution[i];notes[i].clear();given[i]=true;
+        hints++;stats.hints++;persist();drawStats();
+        selected=i;render();renderPad();toast('💡 یک خانه حل شد');checkWin();
+    }
+    function checkBoard(){
+        if(!active)return;
+        const err=board.filter((v,i)=>v&&v!==solution[i]).length;
+        const empty=board.filter(v=>!v).length;
+        toast(err?`❌ ${fa(err)} خطا دارید`:(empty?`✅ درست است! ${fa(empty)} خانه مانده`:'✅ کامل و صحیح!'));
+    }
+    function toggleNotes(){
+        notesMode=!notesMode;
+        document.getElementById('notesBtn').style.background=notesMode?'var(--gold-soft)':'';
+        toast(notesMode?'✏️ حالت یادداشت روشن شد':'✏️ حالت یادداشت خاموش شد');
+    }
+
+    /* ═══════════ برد ═══════════ */
+    function checkWin(){
+        if(board.some((v,i)=>v!==solution[i]))return;
+        active=false;stopTimer();
+        stats.wins++;
+        if(stats.best===null||timer<stats.best)stats.best=timer;
+        persist();drawStats();localStorage.removeItem('is_save');
+        document.getElementById('wTime').textContent=fmt(timer);
+        document.getElementById('wDiff').textContent=diffName();
+        document.getElementById('wHints').textContent=fa(hints);
+        confetti();
+        setTimeout(()=>openModal('winModal'),600);
+    }
+    function confetti(){
+        const cols=['#0d7a6f','#e8930c','#2dd4bf','#fbbf24','#f472b6','#60a5fa','#a3e635'];
+        for(let i=0;i<90;i++){
+            const c=document.createElement('div');c.className='confetti';
+            c.style.left=Math.random()*100+'vw';
+            c.style.background=cols[i%cols.length];
+            c.style.width=c.style.height=(6+Math.random()*7)+'px';
+            c.style.animationDelay=(Math.random()*.9)+'s';
+            c.style.animationDuration=(2.4+Math.random()*1.6)+'s';
+            document.body.appendChild(c);setTimeout(()=>c.remove(),4500);
+        }
+    }
+
+    /* ═══════════ زمان‌سنج ═══════════ */
+    function startTimer(){stopTimer();timer=0;showTime();tick=setInterval(()=>{timer++;showTime()},1000)}
+    function stopTimer(){if(tick){clearInterval(tick);tick=null}}
+    function showTime(){
+        document.getElementById('timerVal').textContent=fmt(timer);
+        document.getElementById('timerBox').classList.toggle('low',timer>0&&timer%60>=50);
+    }
+
+    /* ═══════════ دشواری ═══════════ */
+    function setDiff(d){
+        diff=d;
+        document.querySelectorAll('.diff').forEach(el=>el.classList.toggle('on',el.dataset.d===d));
+        newGame();
+    }
+    function diffName(){return diff==='easy'?'آسان':diff==='medium'?'متوسط':'حرفه‌ای'}
+    function setBadge(){
+        const b=document.getElementById('diffBadge');
+        b.className='badge '+(diff==='easy'?'b-easy':diff==='medium'?'b-medium':'b-hard');
+        b.textContent=diffName();
+    }
+
+    /* ═══════════ ذخیره / بارگذاری ═══════════ */
+    function saveGame(){
+        if(!active)return;
+        const data={board,solution,given,notes:notes.map(s=>[...s]),timer,diff,hints,
+                    history:history.map(h=>({...h,n:[...h.n]})),ts:Date.now()};
+        const saves=JSON.parse(localStorage.getItem('is_saves')||'[]');
+        saves.unshift(data);localStorage.setItem('is_saves',JSON.stringify(saves.slice(0,10)));
+        drawSaves();toast('💾 بازی ذخیره شد');
+    }
+    function loadGame(i){
+        const saves=JSON.parse(localStorage.getItem('is_saves')||'[]');
+        if(!saves[i])return;const d=saves[i];
+        board=d.board;solution=d.solution;given=d.given;
+        notes=d.notes.map(a=>new Set(a));timer=d.timer;diff=d.diff;hints=d.hints||0;
+        history=(d.history||[]).map(h=>({...h,n:new Set(h.n)}));
+        selected=-1;active=true;
+        document.querySelectorAll('.diff').forEach(el=>el.classList.toggle('on',el.dataset.d===diff));
+        setBadge();render();renderPad();showTime();
+        stopTimer();tick=setInterval(()=>{timer++;showTime()},1000);
+        toast('📂 بازی بارگذاری شد');
+    }
+    function delSave(i){
+        const saves=JSON.parse(localStorage.getItem('is_saves')||'[]');
+        saves.splice(i,1);localStorage.setItem('is_saves',JSON.stringify(saves));
+        drawSaves();toast('🗑️ حذف شد');
+    }
+    function drawSaves(){
+        const el=document.getElementById('saves');
+        const saves=JSON.parse(localStorage.getItem('is_saves')||'[]');
+        if(!saves.length){el.innerHTML='<p class="empty">هنوز بازی‌ای ذخیره نکرده‌اید</p>';return}
+        el.innerHTML='';
+        saves.forEach((s,i)=>{
+            const d=new Date(s.ts);
+            const item=document.createElement('div');item.className='save-item';
+            item.innerHTML=`<div class="meta" onclick="loadGame(${i})">
+                <b>${diffName.call? (s.diff==='easy'?'آسان':s.diff==='medium'?'متوسط':'حرفه‌ای'):''} • ${fmt(s.timer)}</b>
+                <small>${fa(d.getFullYear())}/${fa(d.getMonth()+1)}/${fa(d.getDate())} — ${fa(d.getHours())}:${fa(String(d.getMinutes()).padStart(2,'0'))}</small>
+                </div><span class="del" onclick="event.stopPropagation();delSave(${i})" title="حذف">🗑️</span>`;
+            el.appendChild(item);
+        });
+    }
+
+    /* ═══════════ آمار ═══════════ */
+    function drawStats(){
+        document.getElementById('stGames').textContent=fa(stats.games);
+        document.getElementById('stWins').textContent=fa(stats.wins);
+        document.getElementById('stBest').textContent=stats.best!==null?fmt(stats.best):'—';
+        document.getElementById('stHints').textContent=fa(stats.hints);
+    }
+    function persist(){localStorage.setItem('is_stats',JSON.stringify(stats))}
+
+    /* ═══════════ تم ═══════════ */
+    function toggleTheme(){
+        const dark=document.documentElement.getAttribute('data-theme')==='dark';
+        document.documentElement.setAttribute('data-theme',dark?'light':'dark');
+        document.getElementById('themeBtn').textContent=dark?'🌙':'☀️';
+        localStorage.setItem('is_theme',dark?'light':'dark');
+    }
+    (function(){
+        const t=localStorage.getItem('is_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+        document.documentElement.setAttribute('data-theme',t);
+        document.getElementById('themeBtn').textContent=t==='dark'?'☀️':'🌙';
+    })();
+
+    /* ═══════════ مودال و اعلان ═══════════ */
+    function openModal(id){document.getElementById(id).classList.add('open')}
+    function closeModal(id){document.getElementById(id).classList.remove('open')}
+    document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+    let toastT;
+    function toast(msg){
+        const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+        clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2400);
+    }
+
+    /* ═══════════ صفحه‌کلید ═══════════ */
+    document.addEventListener('keydown',e=>{
+        if(e.key>='1'&&e.key<='9')input(+e.key);
+        else if(e.key>='۱'&&e.key<='۹')input('۰۱۲۳۴۵۶۷۸۹'.indexOf(e.key));
+        else if(e.key==='Backspace'||e.key==='Delete')eraseCell();
+        else if(e.key==='n'||e.key==='N')toggleNotes();
+        else if(e.ctrlKey&&e.key==='z'){e.preventDefault();undoMove()}
+        else if(e.ctrlKey&&e.key==='s'){e.preventDefault();saveGame()}
+        else if(e.key==='ArrowUp'&&selected>=9){selected-=9;render()}
+        else if(e.key==='ArrowDown'&&selected>=0&&selected<72){selected+=9;render()}
+        else if(e.key==='ArrowLeft'&&selected>=0){selected=selected%9<8?selected+1:selected;render()}
+        else if(e.key==='ArrowRight'&&selected>=0){selected=selected%9>0?selected-1:selected;render()}
+    });
+
+    /* ═══════════ ذخیره خودکار ═══════════ */
+    setInterval(()=>{
+        if(!active)return;
+        localStorage.setItem('is_save',JSON.stringify({board,solution,given,notes:notes.map(s=>[...s]),timer,diff,hints,ts:Date.now()}));
+    },10000);
+    (function resume(){
+        const raw=localStorage.getItem('is_save');if(!raw)return;
+        try{
+            const d=JSON.parse(raw);
+            if(Date.now()-d.ts>86400000){localStorage.removeItem('is_save');return}
+            if(confirm('📂 یک بازی ناتمام دارید. ادامه می‌دهید؟')){
+                board=d.board;solution=d.solution;given=d.given;
+                notes=d.notes.map(a=>new Set(a));timer=d.timer;diff=d.diff;hints=d.hints||0;
+                history=[];selected=-1;active=true;
+                document.querySelectorAll('.diff').forEach(el=>el.classList.toggle('on',el.dataset.d===diff));
+                setBadge();render();renderPad();showTime();drawStats();drawSaves();
+                tick=setInterval(()=>{timer++;showTime()},1000);
+            }
+        }catch(e){localStorage.removeItem('is_save')}
+    })();
+
+    /* شروع */
+    drawStats();drawSaves();
+    if(!active)newGame();
     </script>
 </body>
 </html>
